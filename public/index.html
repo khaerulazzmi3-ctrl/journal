@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10231c">
+  <meta name="description" content="PipLens is a focused MT5 trading journal: live account sync, trade history, notes, tags and performance analytics.">
+  <title>PipLens — MT5 Trading Journal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l3.5-4 3 2.5L18 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trades" viewBox="0 0 24 24"><path d="M4 7h11M4 12h16M4 17h8M18 5v4M21 15v4M15 7l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2V3Zm0 14h13M9 7h6M9 11h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 7h-5V2M4 17h5v5M19 12a7 7 0 0 0-12-4.5L4 10M5 12a7 7 0 0 0 12 4.5L20 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm7.4-3.2c0-.5 0-1-.2-1.4l2-1.5-2-3.4-2.3 1a8 8 0 0 0-2.4-1.4L14.2 3h-4.1l-.4 2.4A8 8 0 0 0 7.3 6.8L5 5.8 3 9.1l2 1.5a8 8 0 0 0 0 2.8l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 2.4 1.4l.4 2.3h4.1l.4-2.3a8 8 0 0 0 2.4-1.4l2.3 1 2-3.4-2-1.5c.1-.5.1-1 .1-1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 8v9H8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5L13 2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 17.5v-10Zm0 1.5h14M16 12h4v4h-4a2 2 0 0 1 0-4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.5 7 9.5 4.2-2 7-5.3 7-9.5V6l-7-3Zm-3 8.5 2.2 2.2L15.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- AUTH -->
+  <div id="auth-view" class="auth-shell">
+    <section class="auth-showcase">
+      <div class="showcase-glow" aria-hidden="true"></div>
+      <header class="showcase-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 22.5 12.5 15l4.5 4 8-10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8.5" r="2.4" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-word">PipLens</span>
+      </header>
+
+      <div class="showcase-copy">
+        <p class="eyebrow light">MT5 trading journal</p>
+        <h1>Your trades,<br><em>remembered.</em></h1>
+        <p class="showcase-lede">A quiet place to review what worked, what didn't, and why. Synced directly from your MetaTrader&nbsp;5 terminal.</p>
+      </div>
+
+      <div class="showcase-preview" aria-hidden="true">
+        <div class="preview-head">
+          <span class="preview-symbol">XAUUSD</span>
+          <span class="side-pill buy">Buy</span>
+          <span class="preview-date">Journal entry</span>
+        </div>
+        <div class="preview-chart">
+          <svg viewBox="0 0 420 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="authArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b8f06a" stop-opacity=".38"/>
+                <stop offset="100%" stop-color="#b8f06a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 96 C40 88 52 70 84 76 S128 96 160 68 214 48 246 58 300 32 332 38 384 18 420 8 L420 120 0 120Z" fill="url(#authArea)"/>
+            <path d="M0 96 C40 88 52 70 84 76 S128 96 160 68 214 48 246 58 300 32 332 38 384 18 420 8" fill="none" stroke="#b8f06a" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="preview-note">
+          <div class="preview-row"><span class="preview-label">Setup</span><span class="preview-value">London breakout retest</span></div>
+          <div class="preview-row"><span class="preview-label">Feeling</span><span class="preview-value">Calm, patient</span></div>
+          <div class="preview-row"><span class="preview-label">Lesson</span><span class="preview-value">Waited for the retest instead of chasing.</span></div>
+        </div>
+      </div>
+
+      <ul class="showcase-points">
+        <li><span class="point-icon"><svg><use href="#i-bolt"/></svg></span><div><strong>Live MT5 sync</strong><span>Account, open positions and closed trades, refreshed automatically.</span></div></li>
+        <li><span class="point-icon"><svg><use href="#i-journal"/></svg></span><div><strong>A journal that sticks</strong><span>Setups, emotions, mistakes, tags and star ratings on every trade.</span></div></li>
+        <li><span class="point-icon"><svg><use href="#i-target"/></svg></span><div><strong>Clarity over noise</strong><span>Win rate, profit factor, expectancy, drawdown and symbol breakdowns.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Sign in to open your trading journal.</p>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-tab="register" role="tab">Create account</button>
+        </div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="current-password" placeholder="Your password" required>
+          </label>
+          <div class="form-error" id="login-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in</button>
+        </form>
+
+        <form id="register-form" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" placeholder="How should we call you?" maxlength="60" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+          </label>
+          <label class="field">
+            <span>Confirm password</span>
+            <input type="password" name="confirm" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required>
+          </label>
+          <div class="form-error" id="register-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-primary btn-block" id="register-submit">Create my journal</button>
+        </form>
+
+        <p class="auth-trust"><svg><use href="#i-shield"/></svg> Read-only sync. PipLens never asks for your broker password or investor password.</p>
+      </div>
+      <p class="auth-footnote">PipLens is a personal trading journal, not a signal service or financial adviser.</p>
+    </section>
+  </div>
+
+  <!-- APP -->
+  <div id="app-view" class="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#/overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 22.5 12.5 15l4.5 4 8-10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8.5" r="2.4" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-word">PipLens</span>
+        <span class="brand-tag">MT5</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#/overview" data-route="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+        <a href="#/trades" data-route="trades"><svg><use href="#i-trades"/></svg><span>Trades</span></a>
+        <a href="#/journal" data-route="journal"><svg><use href="#i-journal"/></svg><span>Journal</span></a>
+        <a href="#/sync" data-route="sync"><svg><use href="#i-sync"/></svg><span>MT5 Sync</span></a>
+        <a href="#/settings" data-route="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></a>
+      </nav>
+
+      <div class="side-spacer"></div>
+      <div id="side-sync-card" class="side-sync"></div>
+      <div class="side-user" id="side-user"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="topbar-brand" href="#/overview" aria-label="PipLens home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M6 22.5 12.5 15l4.5 4 8-10.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="8.5" r="2.4" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-word">PipLens</span>
+        </a>
+        <div class="topbar-title" id="topbar-title"></div>
+        <div class="topbar-actions">
+          <a href="#/sync" class="sync-pill" id="sync-pill"></a>
+          <a href="#/settings" class="avatar avatar-sm" id="topbar-avatar" aria-label="Account settings"></a>
+        </div>
+      </header>
+      <main id="page" class="page" tabindex="-1"></main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#/overview" data-route="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+        <a href="#/trades" data-route="trades"><svg><use href="#i-trades"/></svg><span>Trades</span></a>
+        <a href="#/journal" data-route="journal"><svg><use href="#i-journal"/></svg><span>Journal</span></a>
+        <a href="#/sync" data-route="sync"><svg><use href="#i-sync"/></svg><span>Sync</span></a>
+        <a href="#/settings" data-route="settings"><svg><use href="#i-settings"/></svg><span>Settings</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <div id="drawer-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

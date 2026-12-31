@@ -1,0 +1,17 @@
+{
+  "name": "PipLens — MT5 Trading Journal",
+  "short_name": "PipLens",
+  "description": "A focused MT5 trading journal with live account sync, trade notes and performance analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f5f0",
+  "theme_color": "#10231c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

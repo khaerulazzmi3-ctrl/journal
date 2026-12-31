@@ -1,0 +1,13 @@
+{
+  "name": "mt5-trade-journal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PipLens — a mobile-friendly MT5 trading journal with accounts, SQLite storage and live sync.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

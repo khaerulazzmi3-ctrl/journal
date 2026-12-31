@@ -1,0 +1,10 @@
+{
+  "journal_url": "https://your-journal-link.example",
+  "sync_token": "mt5j_paste_your_sync_token_here",
+  "share_code": "",
+  "lookback_days": 365,
+  "interval_sec": 15,
+  "history_refresh_sec": 45,
+  "request_timeout_sec": 60,
+  "terminal_path": ""
+}
